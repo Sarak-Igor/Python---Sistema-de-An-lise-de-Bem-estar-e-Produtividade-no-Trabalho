@@ -1,0 +1,43 @@
+[
+  {
+    "nome": "Colaborador 1",
+    "departamento": "TI",
+    "horas_trabalhadas": 8.5,
+    "pausas": 2,
+    "nivel_estresse": 4,
+    "tarefas_concluidas": 6
+  },
+  {
+    "nome": "Colaborador 2",
+    "departamento": "Vendas",
+    "horas_trabalhadas": 7.5,
+    "pausas": 3,
+    "nivel_estresse": 2,
+    "tarefas_concluidas": 5
+  },
+  {
+    "nome": "Colaborador 3",
+    "departamento": "RH",
+    "horas_trabalhadas": 8.0,
+    "pausas": 2,
+    "nivel_estresse": 3,
+    "tarefas_concluidas": 7
+  },
+  {
+    "nome": "Colaborador 4",
+    "departamento": "Financeiro",
+    "horas_trabalhadas": 9.0,
+    "pausas": 1,
+    "nivel_estresse": 4,
+    "tarefas_concluidas": 4
+  },
+  {
+    "nome": "Colaborador 5",
+    "departamento": "Marketing",
+    "horas_trabalhadas": 7.0,
+    "pausas": 1,
+    "nivel_estresse": 5,
+    "tarefas_concluidas": 3
+  }
+]
+
