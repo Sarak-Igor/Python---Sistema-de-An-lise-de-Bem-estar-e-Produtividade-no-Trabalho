@@ -280,3 +280,64 @@ def carregar_dados_json(nome_arquivo: str = "dados_colaboradores.json") -> Optio
     except json.JSONDecodeError as e:
         raise ValueError(f"Erro ao decodificar JSON: {str(e)}")
 
+
+def main():
+    """Função principal que solicita dados de 5 colaboradores e gera relatório."""
+    lista_colaboradores = []
+    
+    print("=" * 50)
+    print("WORKBALANCE AI - Sistema de Análise de Bem-estar")
+    print("=" * 50)
+    print("\nCadastro de 5 colaboradores:\n")
+    
+    for i in range(1, 6):
+        print(f"--- Colaborador {i} ---")
+        
+        while True:
+            try:
+                nome = input("Nome: ").strip()
+                departamento = input("Departamento: ").strip()
+                horas = float(input("Horas trabalhadas no dia: "))
+                pausas = int(input("Pausas realizadas (quantidade): "))
+                estresse = int(input("Nível de estresse percebido (1 a 5): "))
+                tarefas = int(input("Tarefas concluídas: "))
+                
+                colaborador = {
+                    'nome': nome,
+                    'departamento': departamento,
+                    'horas_trabalhadas': horas,
+                    'pausas': pausas,
+                    'nivel_estresse': estresse,
+                    'tarefas_concluidas': tarefas
+                }
+                
+                valido, mensagem = validar_dados_colaborador(colaborador)
+                if valido:
+                    lista_colaboradores.append(colaborador)
+                    print("✓ Dados cadastrados com sucesso!\n")
+                    break
+                else:
+                    print(f"✗ Erro: {mensagem}. Tente novamente.\n")
+            except ValueError:
+                print("✗ Erro: Valor inválido. Tente novamente.\n")
+            except KeyboardInterrupt:
+                print("\n\nOperação cancelada pelo usuário.")
+                return
+    
+    # Gerar e exibir relatório
+    try:
+        relatorio = gerar_relatorio(lista_colaboradores)
+        print("\n" + relatorio)
+        
+        # Exibir feedbacks individuais
+        print("\n--- FEEDBACK INDIVIDUAL ---")
+        for colab in lista_colaboradores:
+            print(feedback(colab))
+        
+        print("\n✓ Relatório salvo em 'relatorio_workbalance.txt'")
+    except IOError as e:
+        print(f"\n✗ Erro ao salvar arquivo: {str(e)}")
+
+
+if __name__ == "__main__":
+    main()

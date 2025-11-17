@@ -35,26 +35,52 @@ pip install -r requirements.txt
 
 ## Como Usar
 
-1. Execute a aplicação Streamlit:
+### Modo 1: Execução Direta (Recomendado - Atende aos requisitos da prova)
+
+Execute o arquivo principal diretamente:
+```bash
+python workbalance_ai.py
+```
+
+O sistema solicitará interativamente os dados de 5 colaboradores:
+- Nome
+- Departamento
+- Horas trabalhadas no dia (0-24)
+- Pausas realizadas (quantidade)
+- Nível de estresse percebido (1 a 5)
+- Tarefas concluídas
+
+Após preencher todos os dados, o sistema:
+- Valida automaticamente as entradas
+- Gera e exibe o relatório consolidado
+- Exibe feedback individual para cada colaborador
+- Salva o relatório em `relatorio_workbalance.txt`
+
+### Modo 2: Interface Web Streamlit (Opcional)
+
+Para usar a interface web, você pode executar de duas formas:
+
+**Opção A - Via módulo Python (Recomendado):**
+```bash
+python -m streamlit run app.py
+```
+
+**Opção B - Via executável direto (se o Streamlit estiver no PATH):**
 ```bash
 streamlit run app.py
 ```
 
-2. Preencha os dados dos 5 colaboradores:
-   - Departamento
-   - Horas trabalhadas (0-24)
-   - Pausas realizadas
-   - Nível de estresse (1-5)
-   - Tarefas concluídas
+**Opção C - Via caminho completo (se as opções acima não funcionarem):**
+```powershell
+& "$env:APPDATA\Python\Python314\Scripts\streamlit.exe" run app.py
+```
 
-3. Clique em "Gerar Relatório" para processar os dados
+Após executar qualquer uma das opções acima:
 
-4. Visualize os resultados:
-   - Relatório consolidado com estatísticas
-   - Métricas visuais (média de horas, desvio padrão, média de estresse)
-   - Feedback individual para cada colaborador
-
-5. Baixe o relatório em formato texto, se desejar
+1. Preencha os dados dos 5 colaboradores no formulário
+2. Clique em "Gerar Relatório" para processar os dados
+3. Visualize os resultados com métricas visuais
+4. Baixe o relatório em formato texto, se desejar
 
 ## Estrutura do Projeto
 
